@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أسئلة امتحانات AI 411 السابقة</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f7fa;color:#14202b;line-height:1.7}
+.wrap{max-width:820px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:1.45rem;margin:10px 0 4px}
+.sub{color:#4a5a68;margin:0 0 14px}
+.bar{position:sticky;top:0;background:#f4f7fa;padding:10px 0;z-index:5;border-bottom:1px solid #d8e2ea}
+.score{font-weight:700;font-size:1.05rem;margin-bottom:8px}
+.controls{display:flex;flex-wrap:wrap;gap:8px}
+select,button{font:inherit;padding:9px 14px;border-radius:10px;border:1px solid #b9c9d6;background:#fff;color:#14202b;cursor:pointer}
+button.primary{background:#0b5e7a;color:#fff;border-color:#0b5e7a}
+.card{background:#fff;border:1px solid #d8e2ea;border-radius:14px;padding:16px;margin:16px 0;box-shadow:0 1px 3px rgba(20,32,43,.06)}
+.meta{color:#5a6b7a;font-size:.88rem;margin-bottom:6px}
+.q{direction:ltr;text-align:left;font-weight:700;font-size:1.08rem;margin:4px 0 12px}
+.opt{display:block;width:100%;text-align:left;direction:ltr;margin:8px 0;padding:12px 14px;border-radius:10px;border:1.5px solid #c4d2de;background:#fbfdff;color:#14202b;font-size:1rem;font-family:inherit;cursor:pointer}
+.opt:hover{border-color:#0b5e7a}
+.opt.correct{background:#e2f5e6;border-color:#1e8a3c;color:#0d5c24;font-weight:700}
+.opt.wrong{background:#fde7e7;border-color:#c0392b;color:#8e2418;font-weight:700}
+.opt:disabled{cursor:default;opacity:1}
+.fb{display:none;margin-top:12px;border-radius:10px;padding:12px 14px;background:#f7fafc;border:1px solid #d8e2ea}
+.fb.show{display:block}
+.fb .verdict{font-weight:800;margin-bottom:6px}
+.fb .ok{color:#0d5c24}.fb .bad{color:#8e2418}
+.fb p{margin:4px 0}
+.fb .lbl{color:#4a5a68;font-size:.9rem}
+bdi{unicode-bidi:isolate}
+@media(max-width:560px){h1{font-size:1.25rem}.q{font-size:1rem}.opt{padding:11px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>أسئلة امتحانات AI 411 السابقة</h1>
+<p class="sub">23 سؤال اختيار من متعدد من امتحانين سابقين. اختار إجابتك بنفسك، والشرح هيظهر بعد كل اختيار.</p>
+<div class="bar">
+<div class="score" id="score"></div>
+<div class="controls">
+<select id="filter" aria-label="تصفية الأسئلة">
+<option value="0">الكل</option>
+<option value="1">امتحان صيف 2025</option>
+<option value="2">الامتحان التاني</option>
+</select>
+<button id="showAll" type="button">إظهار كل الإجابات</button>
+<button id="reset" type="button" class="primary">تصفير الحل والبدء من جديد</button>
+</div>
+</div>
+<div id="list"></div>
+</div>
+<script>
+var DATA = [{"n": 1, "exam": 1, "q": "What is IoT?", "opts": ["network of virtual objects", "network of objects in the ring structure", "network of sensors", "network of physical objects embedded with sensor"], "ans": 3, "expl": ["الأشياء الافتراضية مش أجهزة حقيقية بتقيس من العالم.", "الحساسات جزء من النظام، لكنها مش تعريف الشبكة كلها.", "الشكل الحلقي ترتيب شبكة، مش تعريف إنترنت الأشياء.", "الصح هو شبكة أشياء فيزيائية حقيقية مزودة بحساسات."]}, {"n": 2, "exam": 1, "q": "Which of the following is not a sensor in IoT?", "opts": ["LCD", "Max 30102", "PT100", "DHT11"], "ans": 0, "expl": ["الشاشة وسيلة عرض، مش حساس بيقيس كمية فيزيائية.", "حساس نبض وأكسجين الدم، فهو حساس فعلًا.", "حساس حرارة مقاومي، فهو حساس فعلًا.", "حساس حرارة ورطوبة، فهو حساس فعلًا."]}, {"n": 3, "exam": 1, "q": "What is the full form of DHCP in IoT communication protocols?", "opts": ["Domain Host Communication Protocol", "Domain Host Control Protocol", "Dynamic Host Control Protocol", "Dynamic Host Communication Protocol"], "ans": 2, "expl": ["كلمة نطاق مش جزء من الاسم أصلًا.", "الكلمة الأولى غلط، والباقي شبه الصح عشان يلخبطك.", "الكلمة الأولى ديناميكي، لأن العناوين بتتوزع تلقائيًا وبتتغير.", "الكلمة الأولى والثالثة غلط معًا."]}, {"n": 4, "exam": 1, "q": "Which of the following is not an application of IoT?", "opts": ["Smart home", "Self-driven cars", "Smart city", "BMP280"], "ans": 3, "expl": ["البيت الذكي تطبيق معروف لإنترنت الأشياء.", "السيارات ذاتية القيادة تطبيق معروف.", "المدينة الذكية تطبيق معروف.", "ده اسم حساس ضغط وحرارة، مش تطبيق."]}, {"n": 5, "exam": 1, "q": "Which of the following protocols is not used to link all the devices in the IoT?", "opts": ["FTP", "UDP", "TCP/IP", "HTTP"], "ans": 0, "expl": ["ده بروتوكول نقل ملفات، مش بروتوكول ربط أجهزة إنترنت الأشياء الأساسي.", "بروتوكول نقل بيستخدم فعلًا في الاتصال.", "حزمة البروتوكولات الأساسية اللي بتربط الأجهزة.", "بروتوكول ويب بيستخدم فعلًا، وهو مكتوب في الورقة بحرف غلط."]}, {"n": 6, "exam": 1, "q": "Which of the following is not a fundamental component of an IoT system?", "opts": ["Sensors", "Transformer", "Connectivity and data processing", "User interface"], "ans": 1, "expl": ["الحساسات مكوّن أساسي لأنها بتجمع البيانات.", "المحول الكهربائي مش مكوّن أساسي في معمارية النظام.", "الاتصال ومعالجة البيانات مكوّن أساسي.", "واجهة المستخدم مكوّن أساسي للعرض والتحكم."]}, {"n": 7, "exam": 1, "q": "Which of the following is false about IoT devices?", "opts": ["Use the internet for collecting and sharing data", "Need microcontrollers", "Are completely safe", "Use wireless technology"], "ans": 2, "expl": ["الأجهزة فعلًا بتجمع البيانات وتشاركها عبر الإنترنت.", "الأجهزة فعلًا محتاجة متحكمات دقيقة للتحكم والمعالجة.", "مفيش جهاز آمن تمامًا، وكلمة تمامًا هي الفخ.", "الأجهزة فعلًا بتستخدم تقنيات لاسلكية."]}, {"n": 8, "exam": 1, "q": "Which of the following is used to capture data from the physical world in IoT devices?", "opts": ["Sensors", "Actuators", "Microprocessors", "Tablet"], "ans": 0, "expl": ["الحساسات هي اللي بتلتقط الكميات من العالم الفيزيائي.", "المشغلات بتنفذ فعل، مش بتلتقط بيانات.", "المعالجات بتعالج البيانات بعد التقاطها.", "التابلت وسيلة عرض وتفاعل، مش أداة التقاط."]}, {"n": 9, "exam": 1, "q": "What is the role of Cloud in smart grid architecture of IoT?", "opts": ["Store data", "Collect data", "Security", "Manage data"], "ans": 3, "expl": ["السحابة بتخزن فعلًا، والسؤال غامض، لكن الإدارة هي المقصودة هنا.", "جمع البيانات شغل الحساسات، مش السحابة.", "الأمان وظيفة موجودة في كل الطبقات، مش دور السحابة المميز هنا.", "المقصود في الامتحان هو إدارة البيانات وتحليلها واتخاذ القرار."]}, {"n": 10, "exam": 1, "q": "Which one of the following materials is used in fabrication a piezoelectric transducer?", "opts": ["Tungsten", "Quartz", "Gold", "Copper"], "ans": 1, "expl": ["التنجستن معدن لعناصر التسخين والفتائل، مش مادة كهرضغطية.", "الكوارتز مادة كهرضغطية كلاسيكية بتولد شحنة مع الضغط.", "الذهب معدن توصيل وطلاء، مش مادة كهرضغطية.", "النحاس معدن توصيل، مش مادة كهرضغطية."]}, {"n": 11, "exam": 1, "q": "Which layer is used for wireless connection in IoT devices?", "opts": ["Data link", "Network", "Application", "Transport"], "ans": 0, "expl": ["طبقة ربط البيانات هي اللي بتتعامل مع الاتصال اللاسلكي المباشر.", "طبقة الشبكة للتوجيه والعنونة بين الشبكات.", "طبقة التطبيق لخدمات المستخدم النهائي.", "طبقة النقل لنقل البيانات بين العمليات."]}, {"n": 12, "exam": 1, "q": "IoT gateway must provide __________", "opts": ["Simple and fast installation", "Protocol abstraction", "Security with hardware", "Data storage"], "ans": 1, "expl": ["سهولة التركيب ميزة حلوة، لكنها مش الوظيفة الأساسية المطلوبة.", "البوابة بتخفي اختلاف البروتوكولات وبتترجم بين الأجهزة والسحابة.", "الأمان مهم، لكنه مش تعريف وظيفة البوابة هنا.", "تخزين البيانات دور السحابة أساسًا، مش البوابة."]}, {"n": 13, "exam": 1, "q": "The use of RFID in product logistics may realize automatic acquisition of logistics information.", "opts": ["True", "False"], "ans": 0, "expl": ["العبارة صحيحة، لأن الشرائح بتتقرأ تلقائيًا من غير مسح يدوي لكل منتج.", "نفي العبارة غلط، لأن ده بالظبط استخدامها في اللوجستيات."]}, {"n": 14, "exam": 1, "q": "Who will use their own IoT business models?", "opts": ["PaaS", "SaaS", "IaaS", "Service provider"], "ans": 3, "expl": ["دي منصة كخدمة، نموذج تقديم مش صاحب نموذج العمل.", "دي برمجيات كخدمة، نموذج تقديم مش صاحب نموذج العمل.", "دي بنية تحتية كخدمة، نموذج تقديم مش صاحب نموذج العمل.", "مقدم الخدمة هو اللي بيبني نموذج عمله الخاص على المنصة."]}, {"n": 15, "exam": 2, "q": "What is the full form of IIoT?", "opts": ["Industrial Internet of Things", "Incorporate Internet of Things", "Index Internet of Things", "Intense Internet of Things"], "ans": 0, "expl": ["الحرف الأول يعني صناعي، وهو إنترنت الأشياء في المصانع والصناعة.", "كلمة بمعنى دمج، مش الاسم الصحيح.", "كلمة بمعنى فهرس، مش الاسم الصحيح.", "كلمة بمعنى شديد، مش الاسم الصحيح."]}, {"n": 16, "exam": 2, "q": "Which of the following is not a sensor in IoT?", "opts": ["BMP280", "LED", "Photoresistor", "DHT11"], "ans": 1, "expl": ["حساس ضغط وحرارة، فهو حساس فعلًا.", "اللمبة وسيلة إضاءة وإخراج، مش حساس بيقيس.", "مقاومة ضوئية بتقيس شدة الضوء، فهي حساس.", "حساس حرارة ورطوبة، فهو حساس فعلًا."]}, {"n": 17, "exam": 2, "q": "Which of the following is false about IoT devices?", "opts": ["IoT devices use the internet for collecting and sharing data", "IoT devices need microcontrollers", "IoT devices use wireless technology", "IoT devices are completely safe"], "ans": 3, "expl": ["الأجهزة فعلًا بتجمع البيانات وتشاركها عبر الإنترنت.", "الأجهزة فعلًا محتاجة متحكمات دقيقة.", "الأجهزة فعلًا بتستخدم تقنيات لاسلكية.", "مفيش جهاز آمن تمامًا، وكلمة تمامًا هي الفخ."]}, {"n": 18, "exam": 2, "q": "Which of the following is not an application of IoT?", "opts": ["MAX 30102", "Smart home", "Smart city", "Self-driven cars"], "ans": 0, "expl": ["ده اسم حساس نبض وأكسجين، مش تطبيق.", "البيت الذكي تطبيق معروف.", "المدينة الذكية تطبيق معروف.", "السيارات ذاتية القيادة تطبيق معروف."]}, {"n": 19, "exam": 2, "q": "Which of the following protocol is used to link all the devices in the IoT?", "opts": ["HTTP", "UDP", "Network", "TCP/IP"], "ans": 3, "expl": ["بروتوكول ويب فوق الحزمة الأساسية، مش أساس الربط نفسه.", "بروتوكول نقل واحد، مش حزمة الربط الكاملة.", "دي كلمة شبكة، مش اسم بروتوكول أصلًا.", "حزمة البروتوكولات الأساسية اللي بتربط كل الأجهزة."]}, {"n": 20, "exam": 2, "q": "Which of the following is used to capture data from the physical world in IoT devices?", "opts": ["Microcontrollers", "Actuators", "Microprocessors", "Sensors"], "ans": 3, "expl": ["المتحكمات بتتحكم وبتعالج بعد الالتقاط.", "المشغلات بتنفذ فعل، مش بتلتقط بيانات.", "المعالجات بتعالج البيانات بعد التقاطها.", "الحساسات هي اللي بتلتقط الكميات من العالم الفيزيائي."]}, {"n": 21, "exam": 2, "q": "What is the role of Cloud in smart grid architecture of IoT?", "opts": ["Security", "Collect data", "Manage data", "Store data"], "ans": 2, "expl": ["الأمان وظيفة في كل الطبقات، مش دور السحابة المميز هنا.", "جمع البيانات شغل الحساسات، مش السحابة.", "المقصود في الامتحان هو إدارة البيانات وتحليلها.", "السحابة بتخزن فعلًا، والسؤال غامض، لكن الإدارة هي المقصودة هنا."]}, {"n": 22, "exam": 2, "q": "Which one of the following materials is used in fabrication a piezoelectric transducer?", "opts": ["Tungsten", "Quartz", "Gold", "Copper"], "ans": 1, "expl": ["التنجستن معدن لعناصر التسخين، مش مادة كهرضغطية.", "الكوارتز مادة كهرضغطية كلاسيكية بتولد شحنة مع الضغط.", "الذهب معدن توصيل وطلاء، مش مادة كهرضغطية.", "النحاس معدن توصيل، مش مادة كهرضغطية."]}, {"n": 23, "exam": 2, "q": "Hall effect transducers are used for measuring __________", "opts": ["Magnetic field", "Current", "Pressure", "Electric field"], "ans": 0, "expl": ["بيقيس المجال المغناطيسي أساسًا، ومنه يتحسب التيار في حساسات التيار.", "التيار بيتحسب من المجال اللي بيولده، لكن القياس المباشر للمجال.", "الضغط بيقاس بحساسات ضغط وانفعال، مش بتأثير هول.", "المجال الكهربي مش الكمية اللي بيقيسها تأثير هول."]}];
+var KEY = "ai411_past_exams_mcq_v1";
+var state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { state = {}; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+var letters = ["A","B","C","D"];
+function examName(e){ return e===1 ? "امتحان صيف 2025" : "الامتحان التاني"; }
+function updateScore(){
+  var done=0, right=0;
+  DATA.forEach(function(q){ if(state[q.n]!==undefined){ done++; if(state[q.n]===q.ans) right++; } });
+  var pct = done ? Math.round(right*100/done) : 0;
+  document.getElementById("score").textContent =
+    "حليت " + done + " من " + DATA.length + " سؤال، الصح " + right + " (" + pct + "%)";
+}
+function render(){
+  var f = +document.getElementById("filter").value;
+  var list = document.getElementById("list");
+  list.innerHTML = "";
+  DATA.filter(function(q){ return !f || q.exam===f; }).forEach(function(q){
+    var card = document.createElement("section"); card.className="card";
+    var meta = document.createElement("div"); meta.className="meta";
+    meta.textContent = "سؤال " + q.n + " — " + examName(q.exam);
+    card.appendChild(meta);
+    var qt = document.createElement("div"); qt.className="q"; qt.textContent = q.q;
+    card.appendChild(qt);
+    var fb = document.createElement("div"); fb.className="fb";
+    q.opts.forEach(function(opt, idx){
+      var b = document.createElement("button"); b.type="button"; b.className="opt";
+      b.textContent = letters[idx] + ". " + opt;
+      b.onclick = function(){ state[q.n]=idx; save(); render(); };
+      if(state[q.n]!==undefined){
+        b.disabled = true;
+        if(idx===q.ans) b.classList.add("correct");
+        else if(idx===state[q.n]) b.classList.add("wrong");
+      }
+      card.appendChild(b);
+    });
+    if(state[q.n]!==undefined){
+      var chosen = state[q.n], ok = chosen===q.ans;
+      fb.classList.add("show");
+      var v = document.createElement("div"); v.className="verdict " + (ok?"ok":"bad");
+      v.textContent = ok ? "صح، أحسنت." : "غلط.";
+      fb.appendChild(v);
+      var p1 = document.createElement("p");
+      p1.innerHTML = '<span class="lbl">الإجابة الصح:</span> <bdi dir="ltr">' + letters[q.ans] + ". " +
+        q.opts[q.ans].replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</bdi>";
+      fb.appendChild(p1);
+      var p2 = document.createElement("p"); p2.textContent = q.expl[q.ans]; fb.appendChild(p2);
+      if(!ok){
+        var p3 = document.createElement("p");
+        p3.innerHTML = '<span class="lbl">اختيارك:</span> <bdi dir="ltr">' + letters[chosen] + ". " +
+          q.opts[chosen].replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</bdi>";
+        fb.appendChild(p3);
+        var p4 = document.createElement("p"); p4.textContent = q.expl[chosen]; fb.appendChild(p4);
+      }
+    }
+    card.appendChild(fb);
+    list.appendChild(card);
+  });
+  updateScore();
+}
+document.getElementById("filter").onchange = render;
+document.getElementById("reset").onclick = function(){ state={}; save(); render(); };
+document.getElementById("showAll").onclick = function(){
+  DATA.forEach(function(q){ if(state[q.n]===undefined) state[q.n]=q.ans; });
+  save(); render();
+};
+render();
+</script>
+</body>
+</html>

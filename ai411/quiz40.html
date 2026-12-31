@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IoT Solved Quiz – 40 MCQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#172033;--sub:#5b6478;--bd:#d9dfec;--ac:#2563eb;--okb:#e7f8ee;--okc:#16a34a;--nob:#fdeceb;--noc:#dc2626;--nt:#fff7e0;--ntc:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1424;--card:#151e33;--tx:#e8edf8;--sub:#9aa6c0;--bd:#26324d;--ac:#60a5fa;--okb:#10301f;--okc:#4ade80;--nob:#3a1717;--noc:#f87171;--nt:#3a2d0c;--ntc:#fbbf24}}
+:root[data-theme="dark"]{--bg:#0d1424;--card:#151e33;--tx:#e8edf8;--sub:#9aa6c0;--bd:#26324d;--ac:#60a5fa;--okb:#10301f;--okc:#4ade80;--nob:#3a1717;--noc:#f87171;--nt:#3a2d0c;--ntc:#fbbf24}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Cairo',system-ui,sans-serif;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+h1{font-size:1.15rem;margin:4px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sc{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:2px 12px;font-weight:700;direction:ltr}
+.pb{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0 12px}
+#bar{height:100%;width:0;background:var(--ac);transition:width .3s}
+#nav{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;direction:ltr}
+.n{width:32px;height:30px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:7px;font:inherit;font-size:.78rem;cursor:pointer;padding:0}
+.n.cur{outline:2px solid var(--ac)}.n.ok{background:var(--okb);border-color:var(--okc)}.n.bad{background:var(--nob);border-color:var(--noc)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.q{font-weight:700;font-size:1.02rem;margin-bottom:12px;text-align:left}
+.no{color:var(--ac);margin-inline-end:6px}
+.o{display:flex;gap:10px;width:100%;text-align:left;direction:ltr;background:var(--bg);color:var(--tx);border:1.5px solid var(--bd);border-radius:10px;padding:9px 12px;margin-top:9px;font:inherit;cursor:pointer;align-items:flex-start}
+.o:disabled{opacity:1;cursor:default;color:var(--tx)}
+.o .l{font-weight:700;color:var(--ac);min-width:18px}
+.o.g{background:var(--okb);border-color:var(--okc)}.o.r{background:var(--nob);border-color:var(--noc)}
+.w{font-size:.9rem;padding:2px 12px 0;color:var(--sub)}
+.w.g{color:var(--okc)}.w.r{color:var(--noc)}
+.note{margin-top:12px;background:var(--nt);color:var(--ntc);border-radius:10px;padding:8px 12px;font-size:.88rem}
+.act{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.b{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}
+.b.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.res{text-align:center;padding:10px}.res h2{margin:4px 0}.big{font-size:2.4rem;font-weight:700;color:var(--ac);direction:ltr}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>📡 IoT Solved Quiz – 40 MCQ</h1><div class="sc" id="score">0 / 0</div></div>
+<div class="pb"><div id="bar"></div></div>
+<div id="nav"></div>
+<div class="card" id="main"></div>
+</div>
+<script>
+// [question, options, correctIndex, explanations (aligned with options), optional note]
+const Q=[
+["What best describes the process of Sensing in IoT?",["Performing machine learning","Converting physical signals into digital data","Sending commands to actuators","Transmitting data to the server"],1,["ده Analytics/ML بيحصل بعد ما البيانات تتجمّع، مش Sensing.","الـ Sensing بيلتقط كمية فيزيائية (حرارة، ضغط، حركة) ويحوّلها لإشارة كهربية ثم لرقم عن طريق ADC.","إرسال الأوامر للـ actuators اسمه Actuation، وده الاتجاه العكسي.","نقل البيانات دور الـ Network مش الـ Sensing."]],
+["Which of the following belongs to the ESP family used in IoT applications?",["ESP32","Arduino Nano","Raspberry Pi Zero","STM32"],0,["ESP32 من Espressif وفيه Wi-Fi وBluetooth، فبيستخدم كتير في IoT.","Arduino Nano لوحة على متحكم ATmega، مش من عائلة ESP.","Raspberry Pi Zero حاسوب لوحة مفردة (SBC) مش ESP.","STM32 عائلة متحكمات ARM من STMicroelectronics."]],
+["What is the main function of the Network Layer in IoT?",["To sense physical data","To visualize data","To analyze user behavior","To transmit data between devices"],3,["الاستشعار شغل الـ Perception Layer.","العرض شغل الـ Application Layer.","تحليل سلوك المستخدم شغل طبقة المعالجة/التطبيق.","الـ Network Layer بتربط الأجهزة والـ gateways والسيرفرات وتنقل البيانات بينهم."]],
+["At what temperature does a typical RTD reach its limit?",["300°C","850°C","1200°C","500°C"],1,["أقل من الحد الأعلى المعروف لـ RTD البلاتين الممتد المدى.","850°C هو الحد المتوقع لبعض RTD البلاتين الصناعية الممتدة.","1200°C أقرب لمدى Thermocouple نوع K، مش RTD.","في RTDs بتقف عند حدود أقل، لكن المقصود هنا الحد الشائع للبلاتين."],"الحد الأقصى مش رقم ثابت لكل RTD، بيتغير حسب النوع والتغليف والمصنّع."],
+["The process of Pre-processing in IoT data means:",["Filtering and cleaning sensor data before analysis","Sending raw data directly to the cloud","Compressing data after analysis","Deleting unused data"],0,["Pre-processing تجهيز البيانات قبل التحليل: إزالة ضوضاء وقيم شاذة وتوحيد وحدات ومعالجة القيم الناقصة.","إرسال الـ raw مباشرة معناه تخطّي الـ pre-processing.","الضغط بعد التحليل مرحلة تانية بعده.","الهدف تنضيف البيانات مش مسحها."]],
+["Which layer in the IoT architecture is responsible for sensing and collecting data?",["Network Layer","Perception Layer","Application Layer","Business Layer"],1,["الـ Network Layer للنقل.","الـ Perception Layer أقرب طبقة للعالم الفيزيائي: حساسات وتعريف وقياسات.","الـ Application Layer للخدمات والعرض.","الـ Business Layer للسياسات والتكلفة وKPIs."]],
+["Which of the following is an example of IoT’s impact on the human setting?",["Smart meters","Autonomous vehicles","Condition-based maintenance","Health monitoring devices"],3,["Smart meters تخص الطاقة/المنزل مش الإنسان مباشرة.","Autonomous vehicles تخص setting المركبات.","Condition-based maintenance تخص المصانع والمعدات.","أجهزة متابعة الصحة بتقيس مؤشرات الإنسان نفسه، فهي Human setting."]],
+["Which type of sensor is best suited for detecting vibrations?",["Thermistor","Accelerometer","IR sensor","Flow meter"],1,["Thermistor بيقيس الحرارة.","الاهتزاز تغيّر متكرر في التسارع، والـ Accelerometer بيقيس التسارع.","IR sensor للأشعة تحت الحمراء (حركة/قرب/حرارة) مش الاهتزاز.","Flow meter بيقيس التدفق."]],
+["Which device is commonly used in industrial applications to measure flow rate?",["Barometer","Accelerometer","Thermocouple","Flow meter"],3,["Barometer بيقيس الضغط الجوي.","Accelerometer بيقيس التسارع.","Thermocouple بيقيس الحرارة.","Flow meter مخصص لمعدل تدفق السوائل أو الغازات."]],
+["Which element is typically used in high-accuracy RTD sensors?",["Copper","Platinum","Gold","Silver"],1,["Copper موجود في RTD رخيص لكن مداه وثباته أقل.","البلاتين مقاومته بتتغير مع الحرارة بشكل مستقر وقابل للتكرار (زي PT100).","Gold غير شائع في RTD القياسي.","Silver غير شائع في RTD القياسي."]],
+["Which of the following is a microcontroller board?",["Intel i7","Arduino Uno","Raspberry Pi","Jetson Nano"],1,["Intel i7 معالج حاسوب مش لوحة متحكم.","Arduino Uno لوحة مبنية حوالين Microcontroller.","Raspberry Pi حاسوب لوحة مفردة (SBC).","Jetson Nano حاسوب لوحة مفردة للـ AI."]],
+["What is the main difference between Fog Computing and Cloud Computing?",["Fog computing stores all data permanently","Fog computing is closer to the data source","Cloud computing works on edge devices","Cloud computing cannot analyze data"],1,["التخزين الدائم الشامل دور الـ Cloud مش الـ Fog.","الـ Fog بيوزّع المعالجة قريب من مصدر البيانات، فيقلل التأخير واستهلاك الاتصال.","الـ Cloud مركزي وبعيد، مش على الـ edge devices.","الـ Cloud ممتاز في التحليل الكبير."]],
+["Which sensor uses the piezoelectric effect to measure pressure?",["RTD","Thermistor","Piezoelectric sensor","Thermocouple"],2,["RTD بيقيس الحرارة بتغير المقاومة.","Thermistor بيقيس الحرارة.","المادة الـ piezoelectric بتولّد شحنة عند الإجهاد الميكانيكي، فبتناسب الضغط الديناميكي.","Thermocouple شغله Seebeck effect."]],
+["RTD sensors are commonly constructed with which metal?",["Platinum","Aluminum","Nickel","Iron"],0,["البلاتين: ثبات ودقة وعلاقة معروفة بين المقاومة والحرارة.","Aluminum غير مستخدم عادة في RTD.","Nickel موجود في بعض RTD لكن أقل دقة وشيوعًا.","Iron نادر جدًا في RTD."]],
+["What is the purpose of a snubber circuit in relation to a thyristor?",["To control the frequency","To prevent undesired conduction","To increase current","To increase voltage"],1,["الـ snubber مش للتحكم في التردد.","دائرة RC بتحد من معدل تغيّر الجهد dv/dt والارتفاعات العابرة، فتمنع التشغيل الخطأ للـ thyristor.","هي مش بتزوّد التيار.","بالعكس: بتحد من الجهد العابر."]],
+["What is the main difference between electromagnetic and electrostatic actuators?",["Size","Control signal type","Energy source","Energy density"],3,["الحجم مش الفرق الأساسي.","الاتنين بيتحكم فيهم بإشارات كهربية.","الاتنين مصدر طاقتهم كهربي.","الفرق المقصود: كثافة الطاقة (قوة/طاقة بالنسبة للحجم)."],"المبدأ نفسه مختلف: مجال مغناطيسي في Electromagnetic، ومجال كهربي/قوى كهروستاتيكية في Electrostatic."],
+["Which sensor type is least affected by electromagnetic interference?",["Infrared","RTD","Thermocouple","Piezoelectric"],0,["الـ Infrared بيعتمد على استقبال إشعاع، فهو عادةً أقل تأثرًا بالتداخل الكهرومغناطيسي.","RTD إشارته مقاومة صغيرة حساسة للضوضاء.","Thermocouple إشارته microvolts، حساسة جدًا للتداخل.","Piezoelectric شحنة صغيرة ومعاوقة عالية، حساسة للتداخل."],"تصميم الدائرة والتوصيلات يفضل مهم حتى مع الـ Infrared."],
+["The Gyroscope sensor is mainly used to measure:",["Air pressure","Rotation and orientation","Light brightness","Sound intensity"],1,["ضغط الهواء بيقيسه الـ Barometer.","الـ Gyroscope بيقيس السرعة الزاوية، وتتحول لتقدير الدوران والاتجاه.","سطوع الضوء بيقيسه LDR/photodiode.","شدة الصوت بيقيسها Microphone."]],
+["A bimetallic strip works on the principle of:",["Thermal expansion","Magnetism","Capacitance","Resistance change"],0,["معدنين بمعاملي تمدد حراري مختلفين، فينحني الشريط مع التسخين.","مفيش دور للمغناطيسية في المبدأ.","مفيش تغيّر في السعة.","مفيش تغيّر في المقاومة كمبدأ التشغيل."]],
+["Which sensor type is most suitable for precise, low-range temperature measurements?",["Thermocouple","Infrared sensor","Thermistor","RTD"],2,["Thermocouple حساسيته قليلة (µV/°C) ومداه واسع.","Infrared للقياس بدون تلامس، مش الأدق في المدى الضيق.","الـ Thermistor حساسيته عالية جدًا للتغيرات الصغيرة في مدى ضيق.","الـ RTD أدق وأثبت عمومًا لكن حساسيته أقل وغالبًا لمدى أوسع."],"لو المقصود بـ precise أعلى Accuracy وثبات بشكل عام فالـ RTD هو الأدق. الإجابة المعتمدة بتركّز على الحساسية في مدى ضيق."],
+["A sensor’s range refers to:",["Its reliability over time","Its sensitivity level","The spectrum of measurements it can detect","The time it takes to detect a change"],2,["ده الـ stability/reliability.","ده الـ sensitivity (ميل الـ output مع الـ input).","الـ Range هو المجال من أقل قيمة لأعلى قيمة يقدر الحساس يقيسها.","ده الـ response time."]],
+["The accuracy of a sensor is best defined as its ability to:",["Operate in extreme temperatures","Conform to actual value","Repeat measurements consistently","Measure small changes"],1,["ده الـ operating range البيئي.","Accuracy = قرب القراءة من القيمة الحقيقية.","تكرار القراءة اسمه Precision/Repeatability، مش Accuracy.","ده الـ Resolution/Sensitivity."]],
+["What determines the switching frequency limit of a BJT?",["Collector current","Base width","Gate voltage","Turn-on and turn-off times"],3,["تيار الـ collector بيحدد القدرة مش حد التردد مباشرة.","عرض الـ base بيأثر داخليًا على السرعة لكنه مش الإجابة المطلوبة.","الـ Gate للـ MOSFET مش الـ BJT.","أزمنة turn-on وturn-off بتحدد أقصى تردد تبديل."]],
+["Which is a common application of capacitive sensors?",["Flow measurement","Temperature measurement","Pressure sensing","Position sensing"],3,["قياس التدفق غالبًا بتقنيات تانية.","الحرارة ما بتتقاسش بالسعة عادةً.","في حساسات ضغط سعوية، لكن التطبيق الأشهر المقصود هو الموضع.","السعة بتتغير مع المسافة أو المساحة المتداخلة، فبتناسب قياس الموضع والإزاحة."]],
+["What type of sensor is commonly used to detect pressure?",["Accelerometer","Thermocouple","Strain gauge","RTD"],2,["Accelerometer بيقيس التسارع.","Thermocouple بيقيس الحرارة.","الـ Strain gauge بيتثبت على غشاء مرن، والضغط بيغيّر مقاومته.","RTD بيقيس الحرارة."]],
+["In IoT data pipelines, the Edge Layer mainly focuses on:",["Local data processing and real-time analytics","Data visualization","Managing user authentication","Long-term storage"],0,["الـ Edge بيعالج قريب من الجهاز: فلترة، اكتشاف شذوذ، استجابة سريعة.","العرض شغل الـ Application/Dashboard.","إدارة الـ authentication مش وظيفة الـ Edge الأساسية.","التخزين الطويل دور الـ Cloud."]],
+["The response time of a thermocouple sensor is typically:",["Moderate","Very fast","Very slow","Dependent on temperature"],1,["ممكن يكون كده مع probe بغلاف سميك، لكنه مش الوصف المميز.","الـ Thermocouple الصغير المكشوف سريع جدًا.","مش بطيء جدًا، بشكل عام أسرع من RTD.","الزمن بيتأثر بحجم الـ probe والغلاف والتلامس، مش بالحرارة نفسها."],"زمن الاستجابة بيتغير حسب حجم المجس والتغليف والتلامس الحراري."],
+["What material is commonly used in thermocouples for high-temperature applications?",["Platinum","Aluminum","Nickel-Chromium","Copper"],2,["Pt-Rh موجود في أنواع R/S/B للحرارة العالية جدًا، لكنه غالي ونادر.","Aluminum لوحده مش thermocouple (Alumel سبيكة نيكل فيها Al).","سبيكة Nickel-Chromium في Type K، نوع صناعي شائع للحرارة المرتفعة.","Copper في Type T للحرارات المنخفضة."]],
+["What is the primary principle behind piezoelectric actuators?",["Voltage stabilizes material properties","Mechanical deformation absorbs energy","Voltage reduces magnetic field","Mechanical deformation produces voltage"],3,["مش مبدأ معروف للـ piezoelectric.","الـ deformation مش بيمتص طاقة كمبدأ تشغيل.","مفيش علاقة بالمجال المغناطيسي.","أقرب اختيار متاح، لكنه يصف التأثير المباشر (الحساس)."],"السؤال معيب: الـ Actuator يعمل بالتأثير الكهروضغطي العكسي (جهد ← تشوه/حركة). اختار D بس لأنه أقرب اختيار متاح."],
+["What is the role of brushes in a DC motor?",["Insulate the motor","Reduce noise","Supply current to the rotor","Increase resistance"],2,["الـ brushes مش عازل.","هي بالعكس بتسبب noise وشرارة.","الـ brushes بتنقل التيار للـ commutator والملفات الدوارة، فيفضل المحرك يدور.","مش دورها زيادة المقاومة."]],
+["What type of electric motor is commonly used in hard disk drives?",["Stepper motor","Voice-coil motor","Universal motor","Solenoid"],1,["الـ Stepper بيتحرك بخطوات لكنه مش المستخدم لذراع الـ HDD.","الـ Voice-coil بيحرّك ذراع رؤوس القراءة والكتابة بسرعة ودقة.","Universal motor للأجهزة المنزلية.","Solenoid حركة خطية ON/OFF مش تحكم دقيق."]],
+["B2B applications are projected to capture what percentage of IoT’s total potential value?",["10%","30%","90%","70%"],3,["أقل بكتير من تقدير McKinsey.","أقل من التقدير.","أعلى من التقدير.","McKinsey قدّرت حوالي 70% من القيمة المحتملة لـ B2B."],"ده تقدير بحثي مش نسبة متحققة."],
+["Which effect is the primary principle behind thermocouples?",["Seebeck effect","Piezoelectric effect","Electrostatic effect","Thermoelastic effect"],0,["فرق الحرارة بين وصلتين من معدنين مختلفين بيولّد جهد.","ده شغل الـ piezoelectric sensors.","ده مبدأ المشغّلات الكهروستاتيكية.","ده تغيّر المرونة مع الحرارة، مش مبدأ thermocouple."]],
+["In IoT, Machine Learning algorithms are mainly used to:",["Increase device battery life","Predict patterns and make smart decisions","Encrypt communication","Improve network coverage"],1,["البطارية بتتحسن بإدارة الطاقة.","الـ ML بيتعلم من البيانات ويتنبأ ويصنّف ويكتشف الشذوذ.","التشفير له تقنياته (cryptography).","التغطية تخص تخطيط الشبكة."]],
+["In which component does power amplification occur in an electromechanical actuator?",["Resistance","Switch","Commutator","Motor driver"],3,["المقاومة مش بتضخّم قدرة.","الـ Switch بيفتح ويقفل بس.","الـ Commutator بيعكس اتجاه التيار في الملفات.","الـ Motor driver بياخد إشارة قدرة صغيرة ويوفّر الجهد والتيار للمحرك."]],
+["What is the main limitation of a thermistor?",["Slow response time","Limited temperature range","High cost","Low accuracy"],1,["غالبًا سريع لصغر حجمه.","مداه الحراري المفيد أضيق من Thermocouple، واستجابته غير خطية.","رخيص نسبيًا.","ممكن يكون دقيق جدًا داخل مداه."]],
+["The operating principle of a capacitive sensor relies on changes in:",["Magnetic field","Capacitance","Voltage","Resistance"],1,["ده مبدأ Hall/inductive.","السعة بتتغير مع المسافة أو المساحة أو العازل.","الجهد ناتج القياس مش مبدأه.","ده مبدأ RTD/strain gauge."]],
+["Which factor does NOT affect the sensitivity of a sensor?",["Environmental conditions","Color of sensor casing","Material type","Mounting orientation"],1,["الظروف البيئية بتأثر.","لون الغلاف الخارجي مش بيأثر عادةً.","المادة بتحدد الاستجابة.","طريقة التثبيت ممكن تأثر على القياس."]],
+["What is the estimated economic impact of IoT applications by 2025?",["$15-20 trillion","$1-2 trillion","$0.5-1 trillion","$3.9-11.1 trillion"],3,["أعلى من تقدير McKinsey.","أقل من التقدير.","أقل من التقدير.","تقدير McKinsey: من 3.9 إلى 11.1 تريليون دولار سنويًا."],"توقع منشور في دراسة قديمة، مش قياس فعلي نهائي."],
+["The IoT enables “anything-as-a-service” by allowing which of the following?",["Remote monitoring and usage-based pricing","Real-time control only","None of the above","Monitoring and tracking only"],0,["مراقبة استخدام المنتج عن بعد تسمح بتسعيره حسب الاستخدام أو الأداء.","ناقص: بدون مراقبة وتسعير مش هتحقق الفكرة.","في إجابة صحيحة، فده غلط.","ناقص: المراقبة بدون التسعير حسب الاستخدام مش بتحوّل المنتج لخدمة."]]
+];
+const $=s=>document.querySelector(s);
+let order=Q.map((_,i)=>i),pos=0,ans={},fin=false;
+function pick(i,j){if(ans[i]===undefined){ans[i]=j;render();}}
+function go(d){pos=Math.max(0,Math.min(order.length-1,pos+d));render();window.scrollTo(0,0);}
+function jump(p){pos=p;fin=false;render();}
+function finish(){fin=true;render();window.scrollTo(0,0);}
+function restart(){order=Q.map((_,i)=>i);ans={};pos=0;fin=false;render();window.scrollTo(0,0);}
+function retry(){const w=order.filter(i=>ans[i]!==undefined&&ans[i]!==Q[i][2]);order=w;w.forEach(i=>delete ans[i]);pos=0;fin=false;render();window.scrollTo(0,0);}
+function render(){
+  const dn=order.filter(i=>ans[i]!==undefined),ok=dn.filter(i=>ans[i]===Q[i][2]);
+  $('#score').textContent=ok.length+' / '+dn.length;
+  $('#bar').style.width=(dn.length/order.length*100)+'%';
+  $('#nav').innerHTML=order.map((qi,p)=>{const a=ans[qi];return '<button class="n '+(p===pos&&!fin?'cur ':'')+(a===undefined?'':(a===Q[qi][2]?'ok':'bad'))+'" onclick="jump('+p+')">'+(qi+1)+'</button>';}).join('');
+  if(fin){
+    const pc=dn.length?Math.round(ok.length/order.length*100):0,bad=dn.length-ok.length;
+    $('#main').innerHTML='<div class="res"><div class="big">'+ok.length+' / '+order.length+'</div><h2>'+pc+'%</h2><p>'+(dn.length<order.length?'لسه فاضل '+(order.length-dn.length)+' سؤال من غير حل.':(pc>=85?'ممتاز! 🔥':pc>=60?'كويس، راجع الأسئلة الغلط.':'محتاج مراجعة تانية، جرّب تعيد الأسئلة الغلط.'))+'</p><div class="act" style="justify-content:center">'+(bad?'<button class="b" onclick="retry()">أعد الأسئلة الغلط ('+bad+')</button>':'')+'<button class="b s" onclick="restart()">ابدأ من الأول</button></div></div>';
+    return;
+  }
+  const qi=order[pos],q=Q[qi],a=ans[qi],L='ABCD';
+  let h='<div class="q" dir="ltr"><span class="no">Q'+qi+1+'</span>'+q[0]+'</div>';
+  q[1].forEach((t,j)=>{
+    const cls=a===undefined?'':(j===q[2]?' g':(j===a?' r':''));
+    h+='<button class="o'+cls+'"'+(a!==undefined?' disabled':'')+' onclick="pick('+qi+','+j+')"><span class="l">'+L[j]+'</span><span>'+t+'</span></button>';
+    if(a!==undefined)h+='<div class="w'+(j===q[2]?' g':(j===a?' r':''))+'">'+(j===q[2]?'✅ ليه صح؟ ':'❌ ليه غلط؟ ')+q[3][j]+'</div>';
+  });
+  if(a!==undefined&&q[4])h+='<div class="note">⚠️ ملحوظة: '+q[4]+'</div>';
+  h+='<div class="act"><button class="b s" onclick="go(-1)"'+(pos===0?' disabled':'')+'>→ السابق</button>'+(pos===order.length-1?'<button class="b" onclick="finish()">إنهاء</button>':'<button class="b" onclick="go(1)">التالي ←</button>')+'</div>';
+  $('#main').innerHTML=h;
+}
+render();
+</script>
+</body>
+</html>
